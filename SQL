@@ -74,7 +74,32 @@ TRUNCATE orders;--Eli9mina todos los registros y vuelve a inicalizar los ID de l
 
 SELECT * from products where price BETWEEN 10 and 50;
 
-###FUNCIONES BÁSICAS
+####FUNCIONES BÁSICAS
+--COUNT
+select COUNT(*) as total_productos from products;
+select count(*) as total_productos from products where price <= 10;
+
+--SUM
+select SUM(total) as ganacia_total from orders;--suma de total de las ganacias
+
+--AVG
+select avg(price) as promedi_precio from products;--Sacamos el promedio de los precios
+
+--MIN-MAX
+select MIN(price) as precio_minimo, MAX(price) as precio_maximo from products;
+
+select COUNT(*) as total_productos, AVG(price) as precio_promedio, SUM(stock) as stock_total_productos from products;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
