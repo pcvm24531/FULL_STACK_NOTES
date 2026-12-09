@@ -1,0 +1,85 @@
+##COMANDOS SQL
+
+CREATE DATABASE greatseller; --Crear una base de datos
+use greatseller; --Conectarse y usar una base de datos
+DROP DATABASE greatseller; --Eliminar una base de datos
+##Crear tablas
+CREATE TABLE users (
+id INT PRIMARY KEY AUTO_INCREMENT, 
+name VARCHAR(100) NOT NULL, 
+lastName VARCHAR(150) NOT NULL, 
+phone INT(10),
+email VARCHAR(150) UNIQUE NOT NULL,
+password VARCHAR(200),
+create_at DATE DEFAULT (CURRENT_DATE)
+);
+
+CREATE TABLE products (
+id INT PRIMARY KEY AUTO_INCREMENT,
+name VARCHAR(100) NOT NULL,
+desription TEXT,
+price DECIMAL(10,2) CHECK (price > 0),
+stock INT DEFAULT 0,
+create_at DATE DEFAULT (CURRENT_DATE)
+);
+
+CREATE TABLE orders(
+id INT PRIMARY KEY AUTO_INCREMENT,
+user_id INT NOT NULL,
+product_id INT NOT NULL,
+quantity INT DEFAULT 1 CHECK (quantity > 0),
+total DECIMAL(10,2) CHECK (total > 0),
+order_date DATE DEFAULT (CURRENT_DATE),
+FOREIGN KEY (user_id) REFERENCES users(id),
+FOREIGN KEY (product_id) REFERENCES products(id)
+);
+SHOW TABLES;
+
+##MODIFICAR TABLAS, CAMPOS, etc.
+ALTER TABLE users ADD COLUMN active VARCHAR(10); --agrega un campo nuevo
+ALTER TABLE users DROP COLUMN secondname; --elimina un campo
+ALTER TABLE products RENAME COLUMN desription TO description; --cambia el nombre de una columna
+ALTER TABLE users MODIFY COLUMN active BOOLEAN DEFAULT TRUE; --modifica la columna entera, desde el tipo de dato
+ALTER TABLE users ADD CONSTRAINT cellephone UNIQUE (cellphone); --???
+ALTER TABLE customers RENAME TO users; --cambiar el nombre de una tabla
+
+
+####INSERT
+INSERT INTO users(name, lastName, email, password, cellphone)
+VALUES
+('Grover','Claros','grv@gmail.com','pass123', '75896579');
+
+INSERT INTO products(name,description,price,stock)
+VALUES
+('Preservativos','--',1.50,20),
+('Aspirina','Medicamento de venta libre',3.20,20),
+('Elidol','Medicamento de venta libre',15.20,20),
+('Calcio+Zinc','Medicamento de venta libre',22.21,20);
+
+insert into orders(user_id, product_id,quantity, total)
+VALUES
+(1,1,1,10.02),
+(2,1,1,25.02),
+(3,2,1,50.03);
+
+select * from users;
+select * from products;
+select * from orders;
+
+UPDATE users SET active=TRUE where id='3';
+
+###ELIMINAR DATOS, CON / SIN RESET DE INDICE
+DELETE FROM orders;--Elimina todos los registros de la tabla sin eliminar los ID correlativos
+TRUNCATE orders;--Eli9mina todos los registros y vuelve a inicalizar los ID de la tabla
+
+SELECT * from products where price BETWEEN 10 and 50;
+
+###FUNCIONES BÁSICAS
+
+
+
+
+
+
+
+
