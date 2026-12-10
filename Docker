@@ -20,6 +20,9 @@ $ docker run -it -d alpine
 $ docker run -it -d debian:buster(versión específica de debian)
 
 $ docker ps -> Listar contenedores
+##CONECTAR A UNA DB EN DOCKER
+$docker exec -it 36df(id del contenedor) psql -U usuario -d DataBase -> Esto conecta a la DB
+
 $ docker exec -it c62(Identificador del contenedor) /bin/bash -> Entramos dentro del contenedor
 $ cat /etc/*release* -> Comando muestra la información del contenedor
 $ cd /root 
